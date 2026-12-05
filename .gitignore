@@ -1,0 +1,7 @@
+# Archivos temporales
+*.tmp
+*.bak
+
+# Archivos que añade macOS (evita que se suban al trabajar desde el Mac)
+.DS_Store
+
