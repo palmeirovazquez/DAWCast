@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DAW Cast · El podcast del ciclo de Desarrollo de Aplicaciones Web</title>
   <meta name="description" content="Podcast sobre el ciclo formativo de DAW: módulos, herramientas, consejos y experiencias.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("dawcast-theme");
+        var preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", saved || preferred);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,10 +23,29 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="logo">&lt;DAW<span>Cast</span>/&gt;</a>
-      <nav>
-        <a href="#episodios">Episodios</a>
-        <a href="#sobre">Sobre el podcast</a>
-      </nav>
+      <div class="header-actions">
+        <nav aria-label="Navegación principal">
+          <a href="#episodios">Episodios</a>
+          <a href="#monetizacion">Monetización</a>
+          <a href="#sobre">Sobre el podcast</a>
+        </nav>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Cambiar a tema claro"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.35 14.95A8.5 8.5 0 0 1 9.05 3.65a8.5 8.5 0 1 0 11.3 11.3Z"></path>
+          </svg>
+          <span class="theme-label">Claro</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -29,10 +59,12 @@
             Qué se estudia, qué herramientas se usan y cómo sacarle partido a
             los dos años del ciclo. Dale al play y escucha.
           </p>
-          <a href="#episodios" class="btn">Ver episodios</a>
+          <div class="hero-cta">
+            <a href="#episodios" class="btn">Ver episodios</a>
+            <a href="#monetizacion" class="btn btn-secondary">Apoyar el podcast</a>
+          </div>
         </div>
         <div class="hero-image">
-          <!-- Asegúrate de guardar la imagen como portada.jpg en la raíz o en una carpeta img/ -->
           <img src="images/portada.jpg" alt="Estudio de grabación de DAW Cast con micrófono, cascos y pantallas con código" loading="eager">
         </div>
       </div>
@@ -41,6 +73,158 @@
     <section id="episodios" class="container">
       <h2>Episodios</h2>
       <div id="episode-list" class="episode-list" aria-live="polite"></div>
+    </section>
+
+    <section id="monetizacion" class="container monetization">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Monetización &amp; Comunidad</p>
+          <h2>Apoya DAW Cast y desbloquea contenido extra</h2>
+          <p class="section-lead">
+            El podcast principal siempre será gratuito. Si te aporta valor durante el ciclo,
+            puedes suscribirte, invitar a un café o patrocinar un episodio.
+          </p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Frecuencia de facturación">
+          <button type="button" class="billing-btn active" data-billing="monthly" aria-pressed="true">
+            Mensual
+          </button>
+          <button type="button" class="billing-btn" data-billing="yearly" aria-pressed="false">
+            Anual <span class="discount-pill">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="tier-card">
+          <div class="tier-header">
+            <span class="badge">Comunidad</span>
+            <h3>Café en clase</h3>
+            <p class="tier-desc">Ideal para apoyar el proyecto cada mes y acceder a los apuntes.</p>
+          </div>
+          <div class="tier-price">
+            <span class="price-amount" data-monthly="3" data-yearly="29">3 €</span>
+            <span class="price-period">/ mes</span>
+          </div>
+          <ul class="tier-features">
+            <li>Acceso al canal privado de Discord</li>
+            <li>Apuntes en PDF y resúmenes por módulo</li>
+            <li>Tu nombre en los agradecimientos web</li>
+          </ul>
+          <button
+            type="button"
+            class="btn btn-outline tier-cta"
+            data-plan="Café en clase"
+            data-monthly="3 € / mes"
+            data-yearly="29 € / año"
+          >
+            Elegir Café en clase
+          </button>
+        </article>
+
+        <article class="tier-card featured">
+          <div class="tier-header">
+            <div class="tier-badges">
+              <span class="badge">Más popular</span>
+            </div>
+            <h3>Full-Stack Supporter</h3>
+            <p class="tier-desc">Para quienes quieren episodios extra, código fuente y dudas resueltas.</p>
+          </div>
+          <div class="tier-price">
+            <span class="price-amount" data-monthly="7" data-yearly="67">7 €</span>
+            <span class="price-period">/ mes</span>
+          </div>
+          <ul class="tier-features">
+            <li>Todo lo incluido en Café en clase</li>
+            <li>2 episodios bonus al mes (entrevistas y prácticas)</li>
+            <li>Repositorios comentados de proyectos DAW</li>
+            <li>Sesión mensual de Q&amp;A en directo</li>
+          </ul>
+          <button
+            type="button"
+            class="btn tier-cta"
+            data-plan="Full-Stack Supporter"
+            data-monthly="7 € / mes"
+            data-yearly="67 € / año"
+          >
+            Unirme a Full-Stack
+          </button>
+        </article>
+
+        <article class="tier-card">
+          <div class="tier-header">
+            <span class="badge">Pro &amp; Mentoría</span>
+            <h3>Mentor &amp; Sponsor</h3>
+            <p class="tier-desc">Acompañamiento cercano para tu TFG, FCT y primer empleo junior.</p>
+          </div>
+          <div class="tier-price">
+            <span class="price-amount" data-monthly="19" data-yearly="182">19 €</span>
+            <span class="price-period">/ mes</span>
+          </div>
+          <ul class="tier-features">
+            <li>Todo lo incluido en Full-Stack Supporter</li>
+            <li>Revisión trimestral de portfolio, GitHub y CV</li>
+            <li>Mención destacada al inicio de cada episodio</li>
+          </ul>
+          <button
+            type="button"
+            class="btn btn-outline tier-cta"
+            data-plan="Mentor & Sponsor"
+            data-monthly="19 € / mes"
+            data-yearly="182 € / año"
+          >
+            Elegir Mentor &amp; Sponsor
+          </button>
+        </article>
+      </div>
+
+      <div class="support-extras">
+        <article class="extra-card tip-card">
+          <div class="extra-head">
+            <span class="badge">Aportación única</span>
+            <h3>Invítame a un café</h3>
+          </div>
+          <p>¿No quieres suscripción? Apoya la grabación de un episodio con una propina puntual.</p>
+
+          <div class="tip-amounts" role="group" aria-label="Cantidad de propina">
+            <button type="button" class="tip-btn" data-amount="2">2 €</button>
+            <button type="button" class="tip-btn active" data-amount="5" aria-pressed="true">5 €</button>
+            <button type="button" class="tip-btn" data-amount="10">10 €</button>
+            <button type="button" class="tip-btn" data-amount="custom">Otro</button>
+          </div>
+
+          <div class="tip-custom-row" id="tip-custom-row" hidden>
+            <label for="tip-custom-input">Importe personalizado (€)</label>
+            <input id="tip-custom-input" type="number" min="1" max="500" step="1" value="15" inputmode="numeric">
+          </div>
+
+          <div class="tip-actions">
+            <button type="button" id="send-tip-btn" class="btn">
+              Enviar propina de <span id="tip-selected-label">5 €</span>
+            </button>
+          </div>
+          <p id="tip-feedback" class="form-feedback" aria-live="polite"></p>
+        </article>
+
+        <article class="extra-card sponsor-card">
+          <div class="extra-head">
+            <span class="badge">Empresas &amp; Afiliados</span>
+            <h3>Patrocina DAW Cast</h3>
+          </div>
+          <p>
+            Conecta con estudiantes y futuros desarrolladores web de forma honesta y sin anuncios intrusivos.
+          </p>
+          <ul class="sponsor-list">
+            <li><strong>Cuña de 30s</strong> al inicio y cierre del episodio</li>
+            <li><strong>Enlace destacado</strong> en notas del programa y web</li>
+            <li><strong>Recursos afiliados:</strong> libros, hosting y herramientas probadas en el ciclo</li>
+          </ul>
+          <button type="button" id="open-sponsor-btn" class="btn btn-outline">
+            Solicitar patrocinio
+          </button>
+        </article>
+      </div>
     </section>
 
     <section id="sobre" class="container about">
@@ -52,6 +236,36 @@
       </p>
     </section>
   </main>
+
+  <dialog id="support-modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="modal-eyebrow">Suscripción</p>
+          <h3 id="modal-title">Confirmar apoyo</h3>
+        </div>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <p id="modal-summary" class="modal-summary"></p>
+
+      <form id="modal-form" class="modal-form">
+        <label>
+          <span>Tu nombre o alias</span>
+          <input type="text" id="supporter-name" name="name" placeholder="Ej. AlexDev" required>
+        </label>
+        <label>
+          <span>Correo electrónico</span>
+          <input type="email" id="supporter-email" name="email" placeholder="tu@correo.com" required>
+        </label>
+        <label id="sponsor-message-wrap" hidden>
+          <span>Marca o propuesta de patrocinio</span>
+          <textarea id="sponsor-message" name="message" rows="3" placeholder="Cuéntanos qué producto, curso o empresa quieres dar a conocer..."></textarea>
+        </label>
+        <button type="submit" id="modal-submit" class="btn">Confirmar</button>
+        <p id="modal-feedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
